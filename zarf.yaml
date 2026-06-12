@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/zarf-dev/zarf/v0.77.0/zarf.schema.json
+kind: ZarfPackageConfig
+
+metadata:
+  name: homer
+  description: auto-generated using `zarf dev generate`
+  version: 8.2.4
+
+components:
+  - name: homer
+    required: true
+    charts:
+      - name: homer
+        version: 8.2.4
+        url: https://djjudas21.github.io/charts
+        namespace: homer
+    manifests:
+      - name: homer-config
+        namespace: homer
+        files:
+          - uds-package.yaml
+
+    images:
+      - docker.io/b4bz/homer:v24.12.1

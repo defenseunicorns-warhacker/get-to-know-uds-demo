@@ -1,0 +1,14 @@
+apiVersion: uds.dev/v1alpha1
+kind: Package
+metadata:
+  name: homer
+  namespace: homer
+spec:
+  network:
+    expose:
+      - service: homer
+        selector:
+          app.kubernetes.io/name: homer
+        gateway: tenant
+        host: homer
+        port: 8080
